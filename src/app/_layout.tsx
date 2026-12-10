@@ -2,6 +2,7 @@ import { router, Stack } from 'expo-router';
 import { Platform, Pressable, Text } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ProProvider } from '@/lib/purchases';
 import { StoreProvider } from '@/lib/store';
 import { colors } from '@/lib/theme';
 import { Disclaimer } from '@/components/Disclaimer';
@@ -10,6 +11,7 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <StoreProvider>
+        <ProProvider>
         <StatusBar style="dark" />
         <Stack
           screenOptions={{
@@ -28,8 +30,10 @@ export default function RootLayout() {
           <Stack.Screen name="log" options={{ presentation: 'modal', title: 'Log a dose' }} />
           <Stack.Screen name="weight" options={{ presentation: 'modal', title: 'Log weight' }} />
           <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+          <Stack.Screen name="paywall" options={{ presentation: 'modal', title: '' }} />
         </Stack>
         <Disclaimer />
+        </ProProvider>
       </StoreProvider>
     </SafeAreaProvider>
   );

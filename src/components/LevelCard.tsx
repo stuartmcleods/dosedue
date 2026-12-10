@@ -1,4 +1,4 @@
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { addDays, niceDate } from '@/lib/dates';
 import { estimatedLevel, formatDose } from '@/lib/schedule';
 import { categoryColors, colors } from '@/lib/theme';
@@ -30,5 +30,20 @@ export function LevelCard({ med, logs }: { med: Medication; logs: DoseLog[] }) {
         Illustration based on a {Math.round((med.halfLifeHours ?? 0) / 24 * 10) / 10}-day half-life. Not a blood test or medical advice.
       </Muted>
     </Card>
+  );
+}
+
+/** Teaser shown to free users in place of the level chart. */
+export function LockedCard({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress}>
+      <Card style={{ alignItems: 'center', paddingVertical: 26 }}>
+        <Text style={{ fontSize: 16, fontWeight: '700', color: colors.ink }}>See your estimated level</Text>
+        <Muted style={{ textAlign: 'center', marginTop: 6 }}>
+          How much is roughly in your system between doses, and when it peaks. Part of DoseDue Pro.
+        </Muted>
+        <Text style={{ color: colors.primary, fontWeight: '800', marginTop: 12 }}>Unlock with Pro</Text>
+      </Card>
+    </Pressable>
   );
 }

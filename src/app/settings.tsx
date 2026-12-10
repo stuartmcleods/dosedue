@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Platform, Share, Text, View } from 'react-native';
 import { Button, Card, Chip, ChipRow, Field, H2, Label, Muted, Screen } from '@/components/ui';
+import { openPaywall } from '@/lib/gate';
+import { PREVIEW_MODE, resetPreviewPro, usePro } from '@/lib/purchases';
 import { useStore } from '@/lib/store';
 import { colors } from '@/lib/theme';
 import { toKg } from '@/lib/weight';
@@ -12,10 +14,12 @@ function toCsv(rows: (string | number | undefined)[][]): string {
 export default function Settings() {
   const { data, updateSettings, loadDemo, resetAll } = useStore();
   const unit = data.settings.weightUnit;
+  const { isPro, restore } = usePro();
   const [goal, setGoal] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
 
   const exportCsv = async () => {
+    if (!isPro) return openPaywall('export');
     const name = (id: string) => data.meds.find((m) => m.id === id)?.name ?? '';
     const csv = toCsv([
       ['type', 'date', 'medication', 'dose', 'unit', 'site', 'side effects', 'notes'],
@@ -35,6 +39,17 @@ export default function Settings() {
 
   return (
     <Screen>
+      <Card style={isPro ? undefined : { backgroundColor: colors.primarySoft, borderColor: colors.primarySoft }}>
+        <Text style={{ fontWeight: '800', color: colors.primary, fontSize: 17 }}>{isPro ? 'DoseDue Pro is active' : 'Free plan'}</Text>
+        <Muted style={{ marginTop: 4 }}>{isPro ? 'Thanks for supporting DoseDue.' : 'Unlimited meds, level charts and export with Pro.'}</Muted>
+        {!isPro && <View style={{ marginTop: 12 }}><Button title="See Pro" onPress={() => openPaywall()} /></View>}
+        <View style={{ marginTop: 8 }}>
+          <Button small variant="ghost" title="Restore purchases" onPress={() => restore()} />
+        </View>
+        {PREVIEW_MODE && isPro && (
+          <Button small variant="ghost" title="Preview: turn Pro off" onPress={async () => { await resetPreviewPro(); await restore(); }} />
+        )}
+      </Card>
       <Label>Weight units</Label>
       <ChipRow>
         {(['kg', 'st', 'lb'] as const).map((u) => (

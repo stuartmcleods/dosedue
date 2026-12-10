@@ -4,17 +4,20 @@ import { Icon } from '@/components/Icon';
 import { Button, Card, Dot, Empty, H1, Muted, Screen } from '@/components/ui';
 import { CATEGORY_LABELS } from '@/lib/presets';
 import { formatDose, scheduleLabel } from '@/lib/schedule';
+import { goAddMed } from '@/lib/gate';
+import { usePro } from '@/lib/purchases';
 import { useStore } from '@/lib/store';
 import { categoryColors, colors } from '@/lib/theme';
 
 export default function Meds() {
   const { data } = useStore();
   const meds = data.meds.filter((m) => !m.archived);
+  const { isPro } = usePro();
   return (
     <Screen safeTop>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
         <H1>Your meds</H1>
-        <Button small title="+ Add" onPress={() => router.push('/med/edit')} />
+        <Button small title="+ Add" onPress={() => goAddMed(isPro, meds.length)} />
       </View>
       {meds.length === 0 && (
         <Empty title="No medications yet" body="Add what you take and DoseDue will handle the reminders."
