@@ -1,18 +1,21 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Text, View } from 'react-native';
 import { statusPill } from '@/components/DueCard';
-import { LevelCard } from '@/components/LevelCard';
+import { LevelCard, LockedCard } from '@/components/LevelCard';
 import { LogRow } from '@/components/LogRow';
 import { Button, Card, Empty, H1, H2, Muted, Screen } from '@/components/ui';
 import { niceDate, niceTime, parseDay } from '@/lib/dates';
 import { CATEGORY_LABELS } from '@/lib/presets';
 import { dueInfo, formatDose, logsFor, scheduleLabel } from '@/lib/schedule';
+import { openPaywall } from '@/lib/gate';
+import { usePro } from '@/lib/purchases';
 import { useStore } from '@/lib/store';
 import { categoryColors, colors } from '@/lib/theme';
 
 export default function MedDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { data } = useStore();
+  const { isPro } = usePro();
   const med = data.meds.find((m) => m.id === id);
   if (!med) return <Screen><Empty title="Not found" body="This medication was deleted." /></Screen>;
   const info = dueInfo(med, data.logs);
@@ -50,7 +53,7 @@ export default function MedDetail() {
         ))}
       </Card>
       {med.notes ? <Muted style={{ marginBottom: 8 }}>{med.notes}</Muted> : null}
-      {med.halfLifeHours && logs.length > 0 && (<><H2>Estimated level</H2><LevelCard med={med} logs={data.logs} /></>)}
+      {med.halfLifeHours && logs.length > 0 && (<><H2>Estimated level</H2>{isPro ? <LevelCard med={med} logs={data.logs} /> : <LockedCard onPress={() => openPaywall('levels')} />}</>)}
       <H2>Log ({logs.length})</H2>
       {logs.length === 0 ? (
         <Muted>No doses logged yet.</Muted>

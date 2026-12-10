@@ -3,10 +3,12 @@ import { useMemo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { DueCard } from '@/components/DueCard';
 import { Icon } from '@/components/Icon';
-import { LevelCard } from '@/components/LevelCard';
+import { LevelCard, LockedCard } from '@/components/LevelCard';
 import { Button, Card, Empty, H1, H2, Muted, Screen } from '@/components/ui';
 import { greeting, niceDate } from '@/lib/dates';
 import { dueInfo } from '@/lib/schedule';
+import { goAddMed, openPaywall } from '@/lib/gate';
+import { usePro } from '@/lib/purchases';
 import { useStore } from '@/lib/store';
 import { colors } from '@/lib/theme';
 import { formatDelta, formatWeight } from '@/lib/weight';
@@ -15,6 +17,7 @@ const ORDER = { overdue: 0, due: 1, upcoming: 2, done: 3 };
 
 export default function Today() {
   const { data } = useStore();
+  const { isPro } = usePro();
   const meds = data.meds.filter((m) => !m.archived);
   const infos = useMemo(
     () => meds.map((m) => dueInfo(m, data.logs)).sort((a, b) => ORDER[a.status] - ORDER[b.status] || +a.dueAt - +b.dueAt),
@@ -36,7 +39,7 @@ export default function Today() {
         </Pressable>
       </View>
 
-      <H2 right={meds.length ? <Button small variant="ghost" title="+ Add" onPress={() => router.push('/med/edit')} /> : null}>
+      <H2 right={meds.length ? <Button small variant="ghost" title="+ Add" onPress={() => goAddMed(isPro, meds.length)} /> : null}>
         Up next
       </H2>
       {infos.length === 0 ? (
@@ -52,7 +55,7 @@ export default function Today() {
       {leveled && (
         <>
           <H2>Estimated level</H2>
-          <LevelCard med={leveled} logs={data.logs} />
+          {isPro ? <LevelCard med={leveled} logs={data.logs} /> : <LockedCard onPress={() => openPaywall('levels')} />}
         </>
       )}
 

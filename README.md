@@ -12,6 +12,13 @@ Dose tracker for GLP-1 jabs and tablets, TRT and peptides. UK first. Built with 
 - **Settings**: units, goal, CSV export, sample data, delete all.
 - Data stays on the phone (AsyncStorage). No accounts, no server yet.
 
+## Subscriptions (DoseDue Pro)
+- Free plan: 1 medication, no level chart, no export. Limits live in `src/lib/plans.ts`.
+- Billing runs through RevenueCat (`src/lib/purchases.tsx`, paywall in `src/app/paywall.tsx`).
+- Without RevenueCat keys the app runs in **preview mode**: fake prices (£34.99/yr with a 3-day trial, £7.99/mo) and "buying" just unlocks Pro on that device.
+- To go live: create the products in App Store Connect, add them to a RevenueCat offering with an entitlement called `pro`, then put the public SDK keys in `.env` (see `.env.example`) and in EAS secrets.
+- Real purchases need a development or TestFlight build (`npx eas-cli@latest build --profile development`), not Expo Go.
+
 ## Run it
 ```bash
 npm install

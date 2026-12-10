@@ -6,3 +6,4 @@ ios/
 android/
 *.log
 .DS_Store
+.env
