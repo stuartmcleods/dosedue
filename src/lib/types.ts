@@ -59,6 +59,9 @@ export interface Settings {
   weightUnit: 'kg' | 'st' | 'lb';
   goalKg?: number;
   disclaimerAccepted: boolean;
+  onboarded?: boolean;
+  goal?: string;
+  struggle?: string;
 }
 
 export interface AppData {

@@ -3,6 +3,7 @@
 Dose tracker for GLP-1 jabs and tablets, TRT and peptides. UK first. Built with Expo (React Native), so one codebase runs on iPhone, Android and the web.
 
 ## What's in the MVP (v0.1)
+- **Onboarding**: 8-step quiz (what you take, dose, next dose, goal, weight, struggle, reminders) ending on a personalised plan, then the paywall.
 - **Today**: what's due, overdue or done, one-tap "Log jab", low-stock warning, estimated level chart, weight snapshot.
 - **Add medication**: UK-licensed presets (Mounjaro, Wegovy pen/pill, Ozempic, Saxenda, Rybelsus, Foundayo, testosterone cypionate/enanthate, Sustanon, Nebido, Testogel) plus custom peptides. Titration dose chips, daily / weekly / every X days / set weekdays schedules, reminder time, stock count, vial concentration, pharmacy.
 - **Log a dose**: dose, date/time, injection-site rotation with a suggestion, side effects, notes, ml + U-100 syringe units for vials, "make this my new dose" for titration.

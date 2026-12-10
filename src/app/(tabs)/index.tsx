@@ -66,7 +66,11 @@ export default function Today() {
         ) : (
           <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <Stat label="Current" value={formatWeight(w[w.length - 1].kg, unit)} />
-            <Stat label="Change" value={formatDelta(w[w.length - 1].kg - w[0].kg, unit)} accent />
+            {w.length > 1 || !data.settings.goalKg ? (
+              <Stat label="Change" value={formatDelta(w[w.length - 1].kg - w[0].kg, unit)} accent />
+            ) : (
+              <Stat label="Goal" value={formatWeight(data.settings.goalKg, unit)} accent />
+            )}
             <Stat label="Since" value={niceDate(new Date(w[0].date)).slice(4)} />
           </View>
         )}

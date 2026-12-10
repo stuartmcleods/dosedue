@@ -45,6 +45,6 @@ export function makeDemoData(): AppData {
     meds: [mounjaro, testo],
     logs,
     weights,
-    settings: { weightUnit: 'kg', goalKg: 88, disclaimerAccepted: true },
+    settings: { weightUnit: 'kg', goalKg: 88, disclaimerAccepted: true, onboarded: true },
   };
 }
