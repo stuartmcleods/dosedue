@@ -42,7 +42,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     AsyncStorage.getItem(KEY)
       .then((raw) => {
-        if (raw) setData({ ...EMPTY, ...JSON.parse(raw) });
+        if (raw) {
+          const saved = JSON.parse(raw) as AppData;
+          // People who used v0.1 already saw the disclaimer: skip onboarding for them
+          if (saved.settings?.disclaimerAccepted && saved.settings.onboarded === undefined) saved.settings.onboarded = true;
+          setData({ ...EMPTY, ...saved });
+        }
       })
       .finally(() => setReady(true));
   }, []);
