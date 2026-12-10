@@ -24,6 +24,7 @@
       var data = Object.fromEntries(new FormData(form));
       data.email = (data.email || '').trim();
       if (!EMAIL.test(data.email)) { say('Please enter a valid email address.', false); return; }
+      if (window.DD_PREVIEW) { form.reset(); say('Preview only: on dosedue.com this adds you to the waitlist.', true); return; }
       btn.disabled = true; var label = btn.textContent; btn.textContent = 'Joining…';
       fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
