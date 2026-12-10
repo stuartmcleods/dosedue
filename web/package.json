@@ -1,0 +1,6 @@
+{
+  "name": "dosedue-web",
+  "private": true,
+  "description": "DoseDue marketing site (static HTML + one Vercel function). No build step.",
+  "engines": { "node": ">=20" }
+}
