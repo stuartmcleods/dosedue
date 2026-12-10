@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { DueCard } from '@/components/DueCard';
+import { FuelCard } from '@/components/FuelCard';
 import { Icon } from '@/components/Icon';
 import { LevelCard, LockedCard } from '@/components/LevelCard';
 import { Button, Card, Empty, H1, H2, Muted, Screen } from '@/components/ui';
@@ -58,6 +59,9 @@ export default function Today() {
           {isPro ? <LevelCard med={leveled} logs={data.logs} /> : <LockedCard onPress={() => openPaywall('levels')} />}
         </>
       )}
+
+      <H2>Protein and water</H2>
+      <FuelCard />
 
       <H2 right={<Button small variant="ghost" title="+ Weight" onPress={() => router.push('/weight')} />}>Weight</H2>
       <Card>

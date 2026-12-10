@@ -62,6 +62,14 @@ export interface Settings {
   onboarded?: boolean;
   goal?: string;
   struggle?: string;
+  proteinTargetG?: number;
+  waterTargetMl?: number;
+}
+
+export interface FuelEntry {
+  date: string; // YYYY-MM-DD
+  proteinG: number;
+  waterMl: number;
 }
 
 export interface AppData {
@@ -69,5 +77,6 @@ export interface AppData {
   meds: Medication[];
   logs: DoseLog[];
   weights: WeightEntry[];
+  fuel?: FuelEntry[];
   settings: Settings;
 }

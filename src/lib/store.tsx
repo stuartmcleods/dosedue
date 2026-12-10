@@ -3,6 +3,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { rescheduleReminders } from './notifications';
 import { AppData, DoseLog, Medication, Settings, WeightEntry } from './types';
 import { makeDemoData } from './demo';
+import { dayKey } from './dates';
 
 // All data lives on the device (no account, no server) for the MVP.
 // Swap this file for Supabase/Firebase later without touching the screens.
@@ -28,6 +29,7 @@ interface Store {
   addWeight: (w: Omit<WeightEntry, 'id'>) => void;
   deleteWeight: (id: string) => void;
   updateSettings: (s: Partial<Settings>) => void;
+  addFuel: (proteinG: number, waterMl: number) => void;
   loadDemo: () => void;
   resetAll: () => void;
 }
@@ -96,6 +98,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         })),
       deleteWeight: (id) => setData((d) => ({ ...d, weights: d.weights.filter((w) => w.id !== id) })),
       updateSettings: (s) => setData((d) => ({ ...d, settings: { ...d.settings, ...s } })),
+      addFuel: (proteinG, waterMl) =>
+        setData((d) => {
+          const today = dayKey();
+          const fuel = d.fuel ?? [];
+          const cur = fuel.find((f) => f.date === today) ?? { date: today, proteinG: 0, waterMl: 0 };
+          const next = { ...cur, proteinG: Math.max(0, cur.proteinG + proteinG), waterMl: Math.max(0, cur.waterMl + waterMl) };
+          return { ...d, fuel: [...fuel.filter((f) => f.date !== today), next].slice(-120) };
+        }),
       loadDemo: () => setData(makeDemoData()),
       resetAll: () => setData({ ...EMPTY }),
     }),

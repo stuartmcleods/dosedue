@@ -3,6 +3,8 @@ import { Pressable, Text, View } from 'react-native';
 import { niceDate, niceTime, relativeDay } from '@/lib/dates';
 import { CATEGORY_LABELS } from '@/lib/presets';
 import { DueInfo, formatDose } from '@/lib/schedule';
+import { useStore } from '@/lib/store';
+import { medStreak } from '@/lib/streaks';
 import { categoryColors, colors } from '@/lib/theme';
 import { Button, Card, Dot, Pill } from './ui';
 
@@ -21,6 +23,8 @@ export function statusPill(info: DueInfo) {
 
 export function DueCard({ info }: { info: DueInfo }) {
   const { med } = info;
+  const { data } = useStore();
+  const streak = medStreak(med, data);
   const urgent = info.status === 'due' || info.status === 'overdue';
   const lowStock = typeof med.dosesLeft === 'number' && med.dosesLeft <= 2;
   const when =
@@ -45,6 +49,11 @@ export function DueCard({ info }: { info: DueInfo }) {
           {statusPill(info)}
         </View>
       </Pressable>
+      {streak >= 2 && (
+        <Text style={{ marginTop: 10, color: colors.primary, fontWeight: '700', fontSize: 13 }}>
+          {streak} {med.form === 'injection' ? 'jabs' : 'doses'} on time in a row
+        </Text>
+      )}
       {lowStock && (
         <View style={{ marginTop: 12, backgroundColor: colors.amberSoft, borderRadius: 10, padding: 10 }}>
           <Text style={{ color: colors.amber, fontWeight: '700', fontSize: 13 }}>

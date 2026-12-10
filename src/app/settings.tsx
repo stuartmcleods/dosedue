@@ -17,6 +17,8 @@ export default function Settings() {
   const { isPro, restore } = usePro();
   const [goal, setGoal] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [protein, setProtein] = useState(String(data.settings.proteinTargetG ?? 100));
+  const [water, setWater] = useState(String(data.settings.waterTargetMl ?? 2000));
 
   const exportCsv = async () => {
     if (!isPro) return openPaywall('export');
@@ -60,6 +62,15 @@ export default function Settings() {
         placeholder={data.settings.goalKg ? `Current goal set` : 'e.g. 85'} />
       <Button small variant="secondary" title="Save goal" disabled={!(parseFloat(goal) > 0)}
         onPress={() => { updateSettings({ goalKg: Math.round(toKg(parseFloat(goal), unit) * 10) / 10 }); setGoal(''); }} />
+
+      <H2>Daily targets</H2>
+      <Muted style={{ marginBottom: 10 }}>Set these to what your prescriber or dietitian recommends.</Muted>
+      <View style={{ flexDirection: 'row', gap: 10 }}>
+        <View style={{ flex: 1 }}><Field label="Protein (g)" keyboardType="number-pad" value={protein} onChangeText={setProtein} /></View>
+        <View style={{ flex: 1 }}><Field label="Water (ml)" keyboardType="number-pad" value={water} onChangeText={setWater} /></View>
+      </View>
+      <Button small variant="secondary" title="Save targets" disabled={!(parseInt(protein, 10) > 0 && parseInt(water, 10) > 0)}
+        onPress={() => updateSettings({ proteinTargetG: parseInt(protein, 10), waterTargetMl: parseInt(water, 10) })} />
 
       <H2>Your data</H2>
       <Card>
