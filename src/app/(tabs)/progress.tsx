@@ -5,6 +5,7 @@ import { Button, Card, Empty, H1, H2, Muted, Screen } from '@/components/ui';
 import { niceDate, parseDay } from '@/lib/dates';
 import { formatDose } from '@/lib/schedule';
 import { useStore } from '@/lib/store';
+import { milestones } from '@/lib/streaks';
 import { categoryColors, colors } from '@/lib/theme';
 import { formatDelta, formatWeight } from '@/lib/weight';
 
@@ -73,6 +74,17 @@ export default function Progress() {
           </View>
         </Card>
       ))}
+
+      <H2>Milestones</H2>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginBottom: 4 }}>
+        {milestones(data).map((m) => (
+          <View key={m.key} style={{ width: '48%', flexGrow: 1, backgroundColor: m.done ? colors.primary : colors.card, borderRadius: 16,
+            borderWidth: 1, borderColor: m.done ? colors.primary : colors.line, padding: 14, opacity: m.done ? 1 : 0.65 }}>
+            <Text style={{ fontWeight: '800', color: m.done ? '#fff' : colors.ink }}>{m.done ? '✓ ' : ''}{m.title}</Text>
+            <Text style={{ fontSize: 12, marginTop: 3, color: m.done ? '#DCEFEA' : colors.inkSoft }}>{m.body}</Text>
+          </View>
+        ))}
+      </View>
 
       {effects.size > 0 && (
         <>

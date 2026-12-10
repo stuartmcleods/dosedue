@@ -45,6 +45,7 @@ export function makeDemoData(): AppData {
     meds: [mounjaro, testo],
     logs,
     weights,
+    fuel: [{ date: dayKey(today), proteinG: 65, waterMl: 1250 }],
     settings: { weightUnit: 'kg', goalKg: 88, disclaimerAccepted: true, onboarded: true },
   };
 }
