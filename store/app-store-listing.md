@@ -9,7 +9,7 @@ Paste these into App Store Connect (and the Play Console). Character limits are 
 - **SKU:** dosedue-ios-001
 - **Primary category:** Health & Fitness
 - **Secondary category:** Medical
-- **Age rating:** 17+ (Medical/Treatment Information: Frequent/Intense). Apple usually expects this for injectable medication trackers.
+- **Age rating:** answer Apple's questionnaire; "Medical or Treatment Information" applies. Check what Pep AI and Stackr show before choosing (likely 12+ or 17+).
 - **Price:** Free, with in-app subscriptions
 - **Copyright:** © 2026 McLeod Media Ltd
 - **Support URL:** https://dosedue.com/support
