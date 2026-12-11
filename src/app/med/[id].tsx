@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { statusPill } from '@/components/DueCard';
 import { LevelCard, LockedCard } from '@/components/LevelCard';
 import { LogRow } from '@/components/LogRow';
+import { PriceCard } from '@/components/PriceCard';
 import { Button, Card, Empty, H1, H2, Muted, Screen } from '@/components/ui';
 import { niceDate, niceTime, parseDay } from '@/lib/dates';
 import { CATEGORY_LABELS } from '@/lib/presets';
@@ -52,6 +53,7 @@ export default function MedDetail() {
           </View>
         ))}
       </Card>
+      <PriceCard med={med} />
       {med.notes ? <Muted style={{ marginBottom: 8 }}>{med.notes}</Muted> : null}
       {med.halfLifeHours && logs.length > 0 && (<><H2>Estimated level</H2>{isPro ? <LevelCard med={med} logs={data.logs} /> : <LockedCard onPress={() => openPaywall('levels')} />}</>)}
       <H2>Log ({logs.length})</H2>

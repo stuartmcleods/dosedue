@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Linking, Pressable, Text, View } from 'react-native';
+import { allDosesLink } from '@/lib/alldoses';
 import { niceDate, niceTime, relativeDay } from '@/lib/dates';
 import { CATEGORY_LABELS } from '@/lib/presets';
 import { DueInfo, formatDose } from '@/lib/schedule';
@@ -59,6 +60,9 @@ export function DueCard({ info }: { info: DueInfo }) {
           <Text style={{ color: colors.amber, fontWeight: '700', fontSize: 13 }}>
             {med.dosesLeft === 0 ? 'Out of stock' : `${med.dosesLeft} dose${med.dosesLeft === 1 ? '' : 's'} left`} · time to reorder
           </Text>
+          <Pressable onPress={() => Linking.openURL(allDosesLink(med))} hitSlop={8}>
+            <Text style={{ color: colors.primary, fontWeight: '700', fontSize: 13, marginTop: 6 }}>Compare UK prices on AllDoses ›</Text>
+          </Pressable>
         </View>
       )}
       {info.status !== 'done' && (

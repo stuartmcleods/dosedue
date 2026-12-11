@@ -23,7 +23,7 @@ export const PRESETS: Preset[] = [
   { key: 'saxenda', name: 'Saxenda', compound: 'liraglutide', category: 'glp1-injection', form: 'injection', unit: 'mg', doses: [0.6, 1.2, 1.8, 2.4, 3], schedule: { type: 'daily' }, halfLifeHours: 13 },
   { key: 'wegovy-pill', name: 'Wegovy pill', compound: 'oral semaglutide', category: 'glp1-tablet', form: 'tablet', unit: 'mg', doses: [1.5, 4, 9, 25], schedule: { type: 'daily' }, halfLifeHours: 168 },
   { key: 'rybelsus', name: 'Rybelsus', compound: 'oral semaglutide', category: 'glp1-tablet', form: 'tablet', unit: 'mg', doses: [3, 7, 14], schedule: { type: 'daily' }, halfLifeHours: 168 },
-  { key: 'foundayo', name: 'Foundayo', compound: 'orforglipron', category: 'glp1-tablet', form: 'tablet', unit: 'mg', doses: [], schedule: { type: 'daily' }, halfLifeHours: 36 },
+  { key: 'foundayo', name: 'Foundayo', compound: 'orforglipron', category: 'glp1-tablet', form: 'tablet', unit: 'mg', doses: [0.8, 2.5, 5.5, 9, 14.5, 17.2], schedule: { type: 'daily' }, halfLifeHours: 36 }, // doses as listed on AllDoses (UK provider pages, Dec 2026)
   { key: 'test-cyp', name: 'Testosterone cypionate', compound: 'testosterone cypionate', category: 'trt', form: 'injection', unit: 'mg', doses: [50, 62.5, 75, 100, 125], schedule: { type: 'weekdays', days: [1, 4] }, halfLifeHours: 192 },
   { key: 'test-enan', name: 'Testosterone enanthate', compound: 'testosterone enanthate', category: 'trt', form: 'injection', unit: 'mg', doses: [50, 62.5, 75, 100, 125], schedule: { type: 'weekdays', days: [1, 4] }, halfLifeHours: 108 },
   { key: 'sustanon', name: 'Sustanon 250', compound: 'testosterone esters', category: 'trt', form: 'injection', unit: 'mg', doses: [125, 250], schedule: { type: 'interval', days: 14 } },

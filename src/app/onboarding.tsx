@@ -106,7 +106,7 @@ function Quiz() {
     if (struggle === 'Forgetting doses') lines.push('Reminders on every dose, so you never miss one');
     if (struggle === 'Side effects') lines.push('A side-effect log to spot patterns and show your prescriber');
     if (struggle === 'Running out') lines.push('Stock countdown with a reorder warning 2 doses early');
-    if (struggle === 'Cost') lines.push('Licensed UK pharmacy prices to compare (coming soon)');
+    if (struggle === 'Cost') lines.push('Prices from registered UK pharmacies, compared on AllDoses');
     if (struggle === 'Knowing if it works') lines.push('Weight trend and estimated levels side by side');
     return lines;
   }, [preset, medName, doseNum, firstDose, time, nowKg, goalKg, struggle, unit]);

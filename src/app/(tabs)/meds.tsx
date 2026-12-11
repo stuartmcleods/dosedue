@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
-import { Pressable, Text, View } from 'react-native';
+import { Linking, Pressable, Text, View } from 'react-native';
+import { allDosesLink } from '@/lib/alldoses';
 import { Icon } from '@/components/Icon';
 import { Button, Card, Dot, Empty, H1, Muted, Screen } from '@/components/ui';
 import { CATEGORY_LABELS } from '@/lib/presets';
@@ -44,15 +45,18 @@ export default function Meds() {
         </Pressable>
       ))}
       {meds.length > 0 && (
+        <Pressable onPress={() => Linking.openURL(allDosesLink())}>
         <Card style={{ backgroundColor: colors.primarySoft, borderColor: colors.primarySoft, marginTop: 8 }}>
           <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
             <Icon name="box" color={colors.primary} />
             <View style={{ flex: 1 }}>
               <Text style={{ fontWeight: '700', color: colors.primary }}>Compare UK pharmacy prices</Text>
-              <Muted style={{ fontSize: 13 }}>Licensed UK pharmacies and clinics only. Coming soon with AllDoses.</Muted>
+              <Muted style={{ fontSize: 13 }}>Registered UK pharmacies and clinics only, on AllDoses.</Muted>
             </View>
+            <Icon name="chevron" color={colors.primary} size={20} />
           </View>
         </Card>
+        </Pressable>
       )}
     </Screen>
   );
