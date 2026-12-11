@@ -32,6 +32,5 @@ npx vercel dev
 Without the Supabase env vars the form shows a friendly "opens very soon" message instead of failing.
 
 ## Before launch
-- Add McLeod Media Ltd's company number and registered address in `privacy.html` and `terms.html`.
 - Set up the `hello@dosedue.com` mailbox (or change the address).
 - Have the privacy policy, terms and disclaimer reviewed by a UK adviser.
